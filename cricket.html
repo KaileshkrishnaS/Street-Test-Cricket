@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Street Test Match Scoring</title>
+
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:20px}
+    .container{max-width:1200px;margin:auto;background:#fff;padding:18px;border-radius:14px;box-shadow:0 0 15px rgba(0,0,0,0.15)}
+    .header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #eee}
+    .profileImg{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #111;background:#fff}
+    h1{margin:0;font-size:34px}
+    .instaLink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:bold;color:#111;background:#f6f6f6;border:1px solid #ddd;padding:6px 10px;border-radius:999px;width:fit-content}
+    .instaLink:hover{background:#eee}
+    .instaIcon{width:18px;height:18px;display:inline-block}
+
+    .step{margin-top:18px;padding:15px;border:1px solid #ddd;border-radius:12px;background:#fafafa}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .col{flex:1;min-width:220px}
+    label{display:block;font-weight:bold;margin-bottom:6px}
+    input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;font-size:15px;outline:none}
+    button{padding:10px 14px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;background:#007bff;color:#fff}
+    button:hover{background:#0056b3}
+    .btn2{background:#28a745}.btn2:hover{background:#1f7f35}
+    .btn3{background:#6c757d}.btn3:hover{background:#4e555b}
+    .btnDanger{background:#dc3545}.btnDanger:hover{background:#b02a37}
+    .btnWarn{background:#ff9800}.btnWarn:hover{background:#d98200}
+    .hidden{display:none}
+    .info{margin-top:10px;padding:10px;border-radius:10px;background:#e9f5ff;border:1px solid #bfe3ff;font-weight:bold}
+    .scorebox{margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid #ddd}
+    .big{font-size:18px;font-weight:bold}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#222;color:#fff;font-size:12px;margin-left:8px}
+    .flexBetween{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .hr{height:1px;background:#ddd;margin:10px 0}
+    .table{width:100%;border-collapse:collapse;margin-top:10px}
+    .table th,.table td{border:1px solid #ddd;padding:8px;text-align:center;font-size:14px}
+    .table th{background:#f3f3f3}
+    .kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .card{flex:1;min-width:160px;background:#fafafa;border:1px solid #ddd;border-radius:12px;padding:10px}
+    .card .t{font-size:12px;color:#666}
+    .card .v{font-size:18px;font-weight:bold;margin-top:4px}
+    .ballBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .ballBtns button{background:#111}
+    .ballBtns button:hover{background:#000}
+    .ballBtns .w{background:#dc3545}
+    .ballBtns .w:hover{background:#b02a37}
+    .ballBtns .b{background:#007bff}
+    .ballBtns .b:hover{background:#0056b3}
+    .log{max-height:240px;overflow:auto;background:#0b1020;color:#e6e6e6;border-radius:12px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+    .log .muted{color:#9aa4b2}
+    .twoCol{display:grid;grid-template-columns:1.25fr 0.75fr;gap:12px}
+    @media(max-width:900px){.twoCol{grid-template-columns:1fr}}
+
+    .batsBox{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .batsCard{flex:1;min-width:200px;background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px}
+    .batsCard .name{font-weight:bold}
+    .batsCard .stat{color:#333;margin-top:4px}
+
+    .finalWrap{margin-top:14px;padding:14px;border:2px dashed #bbb;border-radius:14px;background:#fff}
+    .finalTitle{font-size:18px;font-weight:bold;margin-bottom:8px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <img class="profileImg" src="https://i.pravatar.cc/200?img=12" alt="Cricket Avatar">
+    <div>
+      <h1>🏏 Street Test Match Scoring</h1>
+      <a class="instaLink"
+         href="https://www.instagram.com/kailesh_04?igsh=cm81cnhjamZja3My"
+         target="_blank">
+        <svg class="instaIcon" viewBox="0 0 24 24" fill="none">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z" stroke="#111" stroke-width="2"/>
+          <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" stroke="#111" stroke-width="2"/>
+          <path d="M17.5 6.5h.01" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        kailesh_04
+      </a>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step" id="step1">
+    <div class="flexBetween">
+      <div class="big">1) Enter Team Names</div><span class="pill">Step 1</span>
+    </div>
+    <div class="row">
+      <div class="col"><label>Team A Name</label><input id="teamA" placeholder="Eg: Tigers"></div>
+      <div class="col"><label>Team B Name</label><input id="teamB" placeholder="Eg: Warriors"></div>
+    </div>
+    <div class="row"><button onclick="saveTeams()">Next ➜</button></div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step hidden" id="step2">
+    <div class="flexBetween">
+      <div class="big">2) Players per Team</div><span class="pill">Step 2</span>
+    </div>
+    <div class="row">
+      <div class="col"><label>Number of Players</label><input id="playersCount" type="number" min="1" max="20" placeholder="Eg: 7"></div>
+    </div>
+    <div class="row"><button onclick="savePlayersCount()">Next ➜</button></div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step hidden" id="step3">
+    <div class="flexBetween">
+      <div class="big">3) Enter Team A Players</div><span class="pill">Step 3</span>
+    </div>
+    <div id="teamAPlayersInputs"></div>
+    <div class="row"><button onclick="saveTeamAPlayers()">Next ➜</button></div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step hidden" id="step4">
+    <div class="flexBetween">
+      <div class="big">4) Enter Team B Players</div><span class="pill">Step 4</span>
+    </div>
+    <div id="teamBPlayersInputs"></div>
+    <div class="row"><button onclick="saveTeamBPlayers()">Next ➜</button></div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step hidden" id="step5">
+    <div class="flexBetween">
+      <div class="big">5) Overs per Innings</div><span class="pill">Step 5</span>
+    </div>
+    <div class="row">
+      <div class="col"><label>Total Overs</label><input id="totalOvers" type="number" min="1" max="50" placeholder="Eg: 15"></div>
+    </div>
+    <div class="row"><button onclick="saveOvers()">Next ➜</button></div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step hidden" id="step6">
+    <div class="flexBetween">
+      <div class="big">6) Toss</div><span class="pill">Step 6</span>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label>Toss Winner</label>
+        <select id="tossWinner"><option value="">Select</option></select>
+      </div>
+      <div class="col">
+        <label>Decision</label>
+        <select id="tossDecision">
+          <option value="">Select</option>
+          <option value="bat">Bat</option>
+          <option value="bowl">Bowl</option>
+        </select>
+      </div>
+    </div>
+    <div class="row"><button class="btn2" onclick="startMatch()">Start Match 🏁</button></div>
+  </div>
+
+  <!-- Score Section -->
+  <div class="step hidden" id="scoreSection">
+    <div class="flexBetween">
+      <div class="big">📌 Live Scorecard</div><span class="pill" id="matchStatusPill">Live</span>
+    </div>
+
+    <div class="info" id="liveInfo">Match not started.</div>
+
+    <div class="twoCol">
+      <div class="scorebox">
+        <div class="flexBetween">
+          <div class="big" id="inningsTitle">Innings</div>
+          <div class="mini">Overs per innings: <b id="oversLabel">0</b></div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="row">
+          <div class="col"><label>Batting Team</label><input id="batTeam" disabled></div>
+          <div class="col"><label>Bowling Team</label><input id="bowlTeam" disabled></div>
+        </div>
+
+        <div class="row">
+          <div class="col"><label>Striker</label><select id="strikerSelect" onchange="syncBatsmen()"></select></div>
+          <div class="col"><label>Non-Striker</label><select id="nonStrikerSelect" onchange="syncBatsmen()"></select></div>
+        </div>
+
+        <div class="batsBox">
+          <div class="batsCard">
+            <div class="name" id="sName">Striker: -</div>
+            <div class="stat" id="sStat">0 (0)</div>
+          </div>
+          <div class="batsCard">
+            <div class="name" id="nName">Non-Striker: -</div>
+            <div class="stat" id="nStat">0 (0)</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn3" onclick="swapBatsman()">🔁 Swap Batsman</button>
+          <button class="btnDanger" onclick="undoLast()">↩ Undo</button>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Current Over Bowler</label>
+            <select id="bowlerSelect" onchange="state.cur.bowler=this.value"></select>
+          </div>
+          <div class="col">
+            <label>Ball Type</label>
+            <select id="ballType">
+              <option value="legal">Legal Ball</option>
+              <option value="wide">Wide (+1)</option>
+              <option value="noball">No Ball (+1)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ballBtns">
+          <button class="b" onclick="addBall(0)">0</button>
+          <button class="b" onclick="addBall(1)">1</button>
+          <button class="b" onclick="addBall(2)">2</button>
+          <button class="b" onclick="addBall(3)">3</button>
+          <button class="b" onclick="addBall(4)">4</button>
+          <button class="b" onclick="addBall(6)">6</button>
+          <button class="w" onclick="addWicket()">W</button>
+        </div>
+
+        <div class="row">
+          <button class="btn2" onclick="endInnings(false,false)">End Innings ✅</button>
+          <button class="btnWarn" onclick="declareInnings()">Declare 🏳️</button>
+        </div>
+
+        <div class="hr"></div>
+        <div class="big">📌 Ball Log</div>
+        <div class="log" id="ballLog"></div>
+
+        <!-- FINAL MATCH REPORT -->
+        <div class="finalWrap hidden" id="finalReport">
+          <div class="finalTitle">📌 Full Match Report</div>
+          <div class="grid2">
+            <div class="scorebox">
+              <div class="big">🏏 Innings-wise Batting Summary</div>
+              <div id="inningsBattingSummary"></div>
+            </div>
+            <div class="scorebox">
+              <div class="big">🎯 Team-wise Bowling Summary</div>
+              <div id="inningsBowlingSummary"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="scorebox">
+        <div class="big">📊 Live Stats</div>
+        <div class="kpi">
+          <div class="card"><div class="t">Runs</div><div class="v" id="kRuns">0</div></div>
+          <div class="card"><div class="t">Wickets</div><div class="v" id="kWkts">0</div></div>
+          <div class="card"><div class="t">Overs</div><div class="v" id="kOvers">0.0</div></div>
+          <div class="card"><div class="t">Bowler</div><div class="v" id="kBowler">-</div></div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="big">📌 Lead / Trail / Target</div>
+        <div class="info" id="leadTrailBox">Waiting for innings...</div>
+
+        <div class="hr"></div>
+
+        <div class="big">📌 Innings Summary</div>
+        <table class="table">
+          <thead>
+          <tr><th>Inn</th><th>Bat Team</th><th>Runs</th><th>Wkts</th><th>Overs</th></tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+
+        <div class="hr"></div>
+
+        <div class="big">📌 Bowler Figures (Match)</div>
+        <table class="table">
+          <thead>
+          <tr><th>Team</th><th>Bowler</th><th>Overs</th><th>Runs</th><th>Wkts</th></tr>
+          </thead>
+          <tbody id="bowlerBody"></tbody>
+        </table>
+
+        <div class="hr"></div>
+
+        <div class="big">🏆 Result</div>
+        <div class="info" id="resultBox">Match in progress...</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btnDanger" onclick="location.reload()">➕ New Match (Reset)</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let state = {
+    teamA:"", teamB:"",
+    playersCount:0,
+    teamAPlayers:[], teamBPlayers:[],
+    totalOvers:0,
+
+    inningsNo:0,
+    innings:[],
+    matchOver:false,
+
+    carryBallsForNextInnings: 0,
+
+    nextBatTeam:"",
+    nextBowlTeam:"",
+
+    cur:{},
+
+    bowlerStats: {A:{},B:{}},
+
+    // store each innings batsman stats snapshot
+    inningsBatsman: [] // {innNo, team, stats:{name:{runs,balls}}}
+  };
+
+  let historyStack=[];
+
+  function snapshot(){
+    historyStack.push(JSON.stringify(state));
+    if(historyStack.length>300) historyStack.shift();
+  }
+  function undoLast(){
+    if(historyStack.length===0) return;
+    state = JSON.parse(historyStack.pop());
+    renderAll(true);
+  }
+
+  function getTeamName(code){ return code==="A"?state.teamA:state.teamB; }
+  function getPlayers(code){ return code==="A"?state.teamAPlayers:state.teamBPlayers; }
+
+  function buildPlayerInputs(containerId, teamLetter){
+    const box=document.getElementById(containerId);
+    box.innerHTML="";
+    for(let i=1;i<=state.playersCount;i++){
+      const div=document.createElement("div");
+      div.className="row";
+      div.innerHTML=`
+        <div class="col">
+          <label>${teamLetter==="A"?state.teamA:state.teamB} Player ${i}</label>
+          <input id="${teamLetter}_p_${i}" placeholder="Enter name" />
+        </div>`;
+      box.appendChild(div);
+    }
+  }
+
+  function saveTeams(){
+    const a=document.getElementById("teamA").value.trim();
+    const b=document.getElementById("teamB").value.trim();
+    if(!a||!b) return alert("Enter both team names");
+    if(a.toLowerCase()===b.toLowerCase()) return alert("Team names must be different");
+    state.teamA=a; state.teamB=b;
+    document.getElementById("step2").classList.remove("hidden");
+    scrollDown();
+  }
+
+  function savePlayersCount(){
+    const n=parseInt(document.getElementById("playersCount").value);
+    if(isNaN(n)||n<1||n>20) return alert("Enter valid players count");
+    state.playersCount=n;
+    buildPlayerInputs("teamAPlayersInputs","A");
+    document.getElementById("step3").classList.remove("hidden");
+    scrollDown();
+  }
+
+  function saveTeamAPlayers(){
+    let arr=[];
+    for(let i=1;i<=state.playersCount;i++){
+      const v=document.getElementById(`A_p_${i}`).value.trim();
+      if(!v) return alert("Fill all Team A players");
+      arr.push(v);
+    }
+    state.teamAPlayers=arr;
+    buildPlayerInputs("teamBPlayersInputs","B");
+    document.getElementById("step4").classList.remove("hidden");
+    scrollDown();
+  }
+
+  function saveTeamBPlayers(){
+    let arr=[];
+    for(let i=1;i<=state.playersCount;i++){
+      const v=document.getElementById(`B_p_${i}`).value.trim();
+      if(!v) return alert("Fill all Team B players");
+      arr.push(v);
+    }
+    state.teamBPlayers=arr;
+    document.getElementById("step5").classList.remove("hidden");
+    scrollDown();
+  }
+
+  function saveOvers(){
+    const o=parseInt(document.getElementById("totalOvers").value);
+    if(isNaN(o)||o<1||o>50) return alert("Enter valid overs");
+    state.totalOvers=o;
+
+    const toss=document.getElementById("tossWinner");
+    toss.innerHTML=`<option value="">Select</option>
+      <option value="A">${state.teamA}</option>
+      <option value="B">${state.teamB}</option>`;
+
+    document.getElementById("step6").classList.remove("hidden");
+    scrollDown();
+  }
+
+  function startMatch(){
+    const winner=document.getElementById("tossWinner").value;
+    const decision=document.getElementById("tossDecision").value;
+    if(!winner||!decision) return alert("Select toss winner and decision");
+
+    let bat="",bowl="";
+    if(winner==="A"){
+      if(decision==="bat"){bat="A";bowl="B"} else {bat="B";bowl="A"}
+    }else{
+      if(decision==="bat"){bat="B";bowl="A"} else {bat="A";bowl="B"}
+    }
+
+    state.inningsNo=1;
+    state.innings=[];
+    state.matchOver=false;
+    state.carryBallsForNextInnings=0;
+    historyStack=[];
+
+    state.bowlerStats={A:{},B:{}};
+    state.inningsBatsman=[];
+
+    state.nextBatTeam=bat;
+    state.nextBowlTeam=bowl;
+
+    startNewInnings();
+
+    document.getElementById("scoreSection").classList.remove("hidden");
+    document.getElementById("oversLabel").innerText=state.totalOvers;
+
+    renderAll(false);
+    scrollDown();
+  }
+
+  function startNewInnings(){
+    state.cur = {
+      batTeam: state.nextBatTeam,
+      bowlTeam: state.nextBowlTeam,
+      runs:0, wkts:0, balls:0, extras:0,
+      striker:"", nonStriker:"", bowler:"",
+      batsmanStats:{},
+      ballLog:[],
+      declared:false,
+
+      allowedBalls: (state.totalOvers*6) + state.carryBallsForNextInnings
+    };
+
+    state.carryBallsForNextInnings = 0;
+  }
+
+  function ensureBatsman(name){
+    if(!name) return;
+    if(!state.cur.batsmanStats[name]) state.cur.batsmanStats[name]={runs:0,balls:0};
+  }
+
+  function ballsToOvers(balls){
+    const ov=Math.floor(balls/6);
+    const b=balls%6;
+    return `${ov}.${b}`;
+  }
+
+  function maxWicketsAllowed(){
+    if(state.playersCount===3) return 2;
+    return state.playersCount;
+  }
+
+  function appendLog(text){
+    state.cur.ballLog.push(text);
+  }
+
+  function ensureBowlerStat(teamCode, bowlerName){
+    if(!bowlerName) return;
+    if(!state.bowlerStats[teamCode][bowlerName]){
+      state.bowlerStats[teamCode][bowlerName]={runs:0,balls:0,wkts:0};
+    }
+  }
+
+  function addBowlerRuns(teamCode, bowlerName, runs, isLegal){
+    ensureBowlerStat(teamCode, bowlerName);
+    state.bowlerStats[teamCode][bowlerName].runs += runs;
+    if(isLegal) state.bowlerStats[teamCode][bowlerName].balls += 1;
+  }
+
+  function addBowlerWicket(teamCode, bowlerName){
+    ensureBowlerStat(teamCode, bowlerName);
+    state.bowlerStats[teamCode][bowlerName].wkts += 1;
+  }
+
+  function overCompletedCheck(){
+    if(state.cur.balls>0 && state.cur.balls % 6 === 0){
+      appendLog(`— Over completed (6 balls). Enter next bowler. —`);
+      renderBallLog();
+
+      let name = prompt("Over completed! Enter next bowler name:");
+      if(!name) name = getPlayers(state.cur.bowlTeam)[0] || "Bowler";
+
+      setBowlerByName(name);
+    }
+  }
+
+  function setBowlerByName(name){
+    const sel=document.getElementById("bowlerSelect");
+    let found=false;
+
+    for(let i=0;i<sel.options.length;i++){
+      if(sel.options[i].value.toLowerCase()===name.toLowerCase()){
+        sel.value=sel.options[i].value;
+        found=true;
+        break;
+      }
+    }
+
+    if(!found){
+      sel.appendChild(new Option(name,name));
+      sel.value=name;
+    }
+
+    state.cur.bowler = sel.value;
+    renderAll(true);
+  }
+
+  function syncBatsmenFromUI(){
+    state.cur.striker=document.getElementById("strikerSelect").value;
+    state.cur.nonStriker=document.getElementById("nonStrikerSelect").value;
+    ensureBatsman(state.cur.striker);
+    ensureBatsman(state.cur.nonStriker);
+  }
+
+  function swapBatsman(){
+    snapshot();
+    const s=document.getElementById("strikerSelect");
+    const n=document.getElementById("nonStrikerSelect");
+    const t=s.value; s.value=n.value; n.value=t;
+    state.cur.striker=s.value;
+    state.cur.nonStriker=n.value;
+    renderAll(true);
+  }
+
+  function addBall(runs){
+    if(state.matchOver) return;
+
+    snapshot();
+    syncBatsmenFromUI();
+
+    state.cur.bowler = document.getElementById("bowlerSelect").value || state.cur.bowler;
+
+    const type=document.getElementById("ballType").value;
+    const isLegal = (type==="legal");
+    const extraRuns = (type==="legal") ? 0 : 1;
+
+    state.cur.runs += runs + extraRuns;
+    state.cur.extras += extraRuns;
+
+    ensureBatsman(state.cur.striker);
+
+    if(isLegal){
+      state.cur.balls += 1;
+      state.cur.batsmanStats[state.cur.striker].balls += 1;
+      state.cur.batsmanStats[state.cur.striker].runs += runs;
+    }else{
+      state.cur.batsmanStats[state.cur.striker].runs += runs;
+    }
+
+    addBowlerRuns(state.cur.bowlTeam, state.cur.bowler, runs + extraRuns, isLegal);
+
+    if(isLegal && (runs % 2 === 1)){
+      const tmp=state.cur.striker;
+      state.cur.striker=state.cur.nonStriker;
+      state.cur.nonStriker=tmp;
+    }
+
+    appendLog(`${ballsToOvers(state.cur.balls)} • ${state.cur.bowler} : ${type==="legal"?runs:(type.toUpperCase()+" +1 , "+runs)}`);
+
+    if(isLegal) overCompletedCheck();
+
+    if(state.cur.balls >= state.cur.allowedBalls){
+      appendLog("— Innings ended (Balls completed) —");
+      endInnings(true,false);
+      return;
+    }
+
+    renderAll(true);
+  }
+
+  function addWicket(){
+    if(state.matchOver) return;
+
+    snapshot();
+    syncBatsmenFromUI();
+
+    state.cur.bowler = document.getElementById("bowlerSelect").value || state.cur.bowler;
+    const type=document.getElementById("ballType").value;
+    const isLegal = (type==="legal");
+    const extraRuns = (type==="legal") ? 0 : 1;
+
+    state.cur.wkts += 1;
+    state.cur.runs += extraRuns;
+    state.cur.extras += extraRuns;
+
+    if(isLegal){
+      state.cur.balls += 1;
+      ensureBatsman(state.cur.striker);
+      state.cur.batsmanStats[state.cur.striker].balls += 1;
+    }
+
+    addBowlerRuns(state.cur.bowlTeam, state.cur.bowler, extraRuns, isLegal);
+    addBowlerWicket(state.cur.bowlTeam, state.cur.bowler);
+
+    appendLog(`${ballsToOvers(state.cur.balls)} • ${state.cur.bowler} : WICKET! (${type}${extraRuns?"+1":""})`);
+
+    if(isLegal) overCompletedCheck();
+
+    if(state.cur.wkts >= maxWicketsAllowed()){
+      appendLog("— Innings Over (All Out) —");
+      endInnings(true,false);
+      return;
+    }
+
+    let next = prompt("Wicket! Enter next batsman name:");
+    if(!next) next = getPlayers(state.cur.batTeam)[0] || "Batsman";
+    ensureBatsman(next);
+    state.cur.striker = next;
+
+    renderAll(true);
+  }
+
+  function declareInnings(){
+    if(state.matchOver) return;
+    snapshot();
+    state.cur.declared = true;
+    appendLog("— INNINGS DECLARED —");
+    endInnings(false,true);
+  }
+
+  function endInnings(auto,declared){
+    // store innings batsman snapshot
+    state.inningsBatsman.push({
+      innNo: state.inningsNo,
+      team: state.cur.batTeam,
+      stats: JSON.parse(JSON.stringify(state.cur.batsmanStats))
+    });
+
+    let fullBalls = state.totalOvers * 6;
+    let remainingBalls = fullBalls - state.cur.balls;
+
+    if(declared && state.inningsNo === 3 && remainingBalls > 0){
+      state.carryBallsForNextInnings += remainingBalls;
+    }
+
+    state.innings.push({
+      no: state.inningsNo,
+      batTeam: state.cur.batTeam,
+      runs: state.cur.runs,
+      wkts: state.cur.wkts,
+      overs: ballsToOvers(state.cur.balls),
+      declared: declared || state.cur.declared
+    });
+
+    if(state.inningsNo === 2){
+      const a = totalRunsTeam("A");
+      const b = totalRunsTeam("B");
+
+      let leader = (a>b) ? "A" : (b>a) ? "B" : "A";
+      let other  = (leader==="A") ? "B" : "A";
+
+      const choice = prompt(
+        `${getTeamName(leader)} is leading after 2 innings.\nType: BAT or BOWL for 3rd innings`
+      );
+
+      if(choice && choice.toLowerCase().includes("bowl")){
+        state.nextBatTeam = other;
+        state.nextBowlTeam = leader;
+      }else{
+        state.nextBatTeam = leader;
+        state.nextBowlTeam = other;
+      }
+
+      state.inningsNo = 3;
+      startNewInnings();
+      renderAll(false);
+      return;
+    }
+
+    if(state.inningsNo === 3){
+      state.inningsNo = 4;
+      const teamBatted3 = state.innings[2].batTeam;
+      const teamBat4 = (teamBatted3 === "A") ? "B" : "A";
+      state.nextBatTeam = teamBat4;
+      state.nextBowlTeam = (teamBat4==="A") ? "B" : "A";
+      startNewInnings();
+      renderAll(false);
+      return;
+    }
+
+    if(state.inningsNo === 4){
+      state.matchOver=true;
+      document.getElementById("matchStatusPill").textContent="Finished";
+      renderAll(true);
+      return;
+    }
+
+    state.inningsNo += 1;
+    const tmp=state.nextBatTeam;
+    state.nextBatTeam=state.nextBowlTeam;
+    state.nextBowlTeam=tmp;
+
+    startNewInnings();
+    renderAll(false);
+  }
+
+  function totalRunsTeam(code){
+    return state.innings.filter(x=>x.batTeam===code).reduce((s,x)=>s+x.runs,0);
+  }
+
+  function renderAll(fromUndo){
+    document.getElementById("inningsTitle").innerHTML =
+      `Innings ${state.inningsNo} <span class="pill">${getTeamName(state.cur.batTeam)} Batting</span>`;
+
+    document.getElementById("batTeam").value=getTeamName(state.cur.batTeam);
+    document.getElementById("bowlTeam").value=getTeamName(state.cur.bowlTeam);
+
+    renderDropdowns(fromUndo);
+    renderBallLog();
+    renderKPIs();
+    renderBatsmanCards();
+    renderSummary();
+    renderLeadTrailOrTarget();
+    renderBowlerFigures();
+    renderLiveInfo();
+
+    if(state.matchOver){
+      document.getElementById("resultBox").innerHTML = getResultText();
+      document.getElementById("leadTrailBox").innerHTML = "Match Finished ✅";
+      renderFinalReport();
+    }
+  }
+
+  function renderFinalReport(){
+    document.getElementById("finalReport").classList.remove("hidden");
+
+    // Batting report innings wise
+    let batHTML="";
+    state.inningsBatsman.forEach(inn=>{
+      batHTML += `<div class="hr"></div><div class="big">Innings ${inn.innNo} - ${getTeamName(inn.team)}</div>`;
+      batHTML += `<table class="table"><thead><tr><th>Batsman</th><th>Runs</th><th>Balls</th></tr></thead><tbody>`;
+      Object.keys(inn.stats).forEach(p=>{
+        batHTML += `<tr><td>${p}</td><td>${inn.stats[p].runs}</td><td>${inn.stats[p].balls}</td></tr>`;
+      });
+      batHTML += `</tbody></table>`;
+    });
+    document.getElementById("inningsBattingSummary").innerHTML = batHTML;
+
+    // Bowling report team wise
+    let bowlHTML="";
+    ["A","B"].forEach(teamCode=>{
+      bowlHTML += `<div class="hr"></div><div class="big">${getTeamName(teamCode)} Bowlers</div>`;
+      bowlHTML += `<table class="table"><thead><tr><th>Bowler</th><th>Overs</th><th>Runs</th><th>Wkts</th></tr></thead><tbody>`;
+      const bowlers=state.bowlerStats[teamCode];
+      Object.keys(bowlers).forEach(b=>{
+        const st=bowlers[b];
+        bowlHTML += `<tr><td>${b}</td><td>${ballsToOvers(st.balls)}</td><td>${st.runs}</td><td>${st.wkts}</td></tr>`;
+      });
+      bowlHTML += `</tbody></table>`;
+    });
+    document.getElementById("inningsBowlingSummary").innerHTML = bowlHTML;
+  }
+
+  function renderDropdowns(fromUndo){
+    const striker=document.getElementById("strikerSelect");
+    const non=document.getElementById("nonStrikerSelect");
+    const bowler=document.getElementById("bowlerSelect");
+
+    striker.innerHTML=""; non.innerHTML=""; bowler.innerHTML="";
+
+    getPlayers(state.cur.batTeam).forEach(p=>{
+      striker.appendChild(new Option(p,p));
+      non.appendChild(new Option(p,p));
+    });
+
+    getPlayers(state.cur.bowlTeam).forEach(p=>{
+      bowler.appendChild(new Option(p,p));
+    });
+
+    if(!fromUndo){
+      state.cur.striker = getPlayers(state.cur.batTeam)[0] || "";
+      state.cur.nonStriker = getPlayers(state.cur.batTeam)[1] || state.cur.striker;
+      state.cur.bowler = getPlayers(state.cur.bowlTeam)[0] || "";
+
+      ensureBatsman(state.cur.striker);
+      ensureBatsman(state.cur.nonStriker);
+    }
+
+    striker.value = state.cur.striker || (getPlayers(state.cur.batTeam)[0] || "");
+    non.value = state.cur.nonStriker || (getPlayers(state.cur.batTeam)[1] || striker.value);
+    bowler.value = state.cur.bowler || (getPlayers(state.cur.bowlTeam)[0] || "");
+
+    state.cur.striker = striker.value;
+    state.cur.nonStriker = non.value;
+    state.cur.bowler = bowler.value;
+  }
+
+  function renderBallLog(){
+    const log=document.getElementById("ballLog");
+    log.innerHTML="";
+    if(state.cur.ballLog.length===0){
+      log.innerHTML=`<div class="muted">Start scoring ball-by-ball...</div>`;
+      return;
+    }
+    state.cur.ballLog.forEach(x=>{
+      const div=document.createElement("div");
+      div.textContent=x;
+      log.appendChild(div);
+    });
+    log.scrollTop=log.scrollHeight;
+  }
+
+  function renderKPIs(){
+    document.getElementById("kRuns").innerText=state.cur.runs;
+    document.getElementById("kWkts").innerText=state.cur.wkts;
+    document.getElementById("kOvers").innerText=ballsToOvers(state.cur.balls);
+    document.getElementById("kBowler").innerText=state.cur.bowler || "-";
+  }
+
+  function renderBatsmanCards(){
+    const s=state.cur.batsmanStats[state.cur.striker] || {runs:0,balls:0};
+    const n=state.cur.batsmanStats[state.cur.nonStriker] || {runs:0,balls:0};
+
+    document.getElementById("sName").innerText = "Striker: " + (state.cur.striker||"-");
+    document.getElementById("nName").innerText = "Non-Striker: " + (state.cur.nonStriker||"-");
+
+    document.getElementById("sStat").innerText = `${s.runs} (${s.balls})`;
+    document.getElementById("nStat").innerText = `${n.runs} (${n.balls})`;
+  }
+
+  function renderSummary(){
+    const body=document.getElementById("summaryBody");
+    body.innerHTML="";
+    state.innings.forEach(x=>{
+      const tr=document.createElement("tr");
+      const teamText = getTeamName(x.batTeam) + (x.declared ? " (DEC)" : "");
+      tr.innerHTML=`<td>${x.no}</td><td>${teamText}</td><td><b>${x.runs}</b></td><td>${x.wkts}</td><td>${x.overs}</td>`;
+      body.appendChild(tr);
+    });
+  }
+
+  function renderBowlerFigures(){
+    const body=document.getElementById("bowlerBody");
+    body.innerHTML="";
+
+    ["A","B"].forEach(teamCode=>{
+      const teamName=getTeamName(teamCode);
+      const bowlers=state.bowlerStats[teamCode];
+
+      Object.keys(bowlers).forEach(b=>{
+        const st=bowlers[b];
+        const tr=document.createElement("tr");
+        tr.innerHTML=`
+          <td>${teamName}</td>
+          <td><b>${b}</b></td>
+          <td>${ballsToOvers(st.balls)}</td>
+          <td>${st.runs}</td>
+          <td>${st.wkts}</td>
+        `;
+        body.appendChild(tr);
+      });
+    });
+
+    if(body.innerHTML.trim()===""){
+      body.innerHTML=`<tr><td colspan="5">No bowling data yet</td></tr>`;
+    }
+  }
+
+  function renderLeadTrailOrTarget(){
+    const box=document.getElementById("leadTrailBox");
+    const a = totalRunsTeam("A") + (state.cur.batTeam==="A" ? state.cur.runs : 0);
+    const b = totalRunsTeam("B") + (state.cur.batTeam==="B" ? state.cur.runs : 0);
+
+    if(state.inningsNo===4 && !state.matchOver){
+      const target = (state.cur.batTeam==="A")
+        ? (totalRunsTeam("B") - totalRunsTeam("A") + 1)
+        : (totalRunsTeam("A") - totalRunsTeam("B") + 1);
+
+      const ballsLeft = state.cur.allowedBalls - state.cur.balls;
+
+      box.innerHTML = `🎯 Target for <b>${getTeamName(state.cur.batTeam)}</b> : <b>${target}</b> runs
+        <br>🏏 Balls available: <b>${ballsLeft}</b>`;
+      return;
+    }
+
+    if(a===b) box.innerHTML=`Scores level: <b>${a} - ${b}</b>`;
+    else if(a>b) box.innerHTML=`<b>${state.teamA}</b> lead by <b>${a-b}</b> runs (${a} - ${b})`;
+    else box.innerHTML=`<b>${state.teamB}</b> lead by <b>${b-a}</b> runs (${a} - ${b})`;
+  }
+
+  function renderLiveInfo(){
+    if(state.matchOver){
+      document.getElementById("liveInfo").innerHTML = `🏁 Match Finished`;
+      return;
+    }
+    document.getElementById("liveInfo").innerHTML =
+      `Innings ${state.inningsNo} • ${getTeamName(state.cur.batTeam)} batting • ${state.cur.runs}/${state.cur.wkts} in ${ballsToOvers(state.cur.balls)} overs`;
+  }
+
+  function getResultText(){
+    if(state.inningsNo === 4){
+      const ballsFinished = state.cur.balls >= state.cur.allowedBalls;
+      if(ballsFinished && state.cur.runs < 999999){
+        return `🤝 Match Draw (Survived all balls)`;
+      }
+    }
+
+    const aTotal = totalRunsTeam("A");
+    const bTotal = totalRunsTeam("B");
+    if(aTotal>bTotal) return `🏆 <b>${state.teamA}</b> won by <b>${aTotal-bTotal} runs</b>`;
+    if(bTotal>aTotal) return `🏆 <b>${state.teamB}</b> won by <b>${bTotal-aTotal} runs</b>`;
+    return `🤝 Match Tie / Draw`;
+  }
+
+  function syncBatsmen(){
+    syncBatsmenFromUI();
+    renderBatsmanCards();
+  }
+
+  function scrollDown(){
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  }
+</script>
+
+</body>
+</html>
